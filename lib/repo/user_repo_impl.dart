@@ -9,26 +9,15 @@ class UserRepoImpl implements UserRepo {
 
   @override
   Future<void> addUser(String id, UserModel model) {
-    // TODO: implement addUser
-    throw UnimplementedError();
+    return db.collection("users").doc(id).set(model.toMap());
   }
-
   @override
   Future<void> deleteUser(String id) {
-    // TODO: implement deleteUser
-    throw UnimplementedError();
+    return db.collection("users").doc(id).delete();
   }
-
   @override
   Future<void> editProfile(String id, UserModel model) {
-    // TODO: implement editProfile
-    throw UnimplementedError();
-  }
-
-  @override
-  forgetPassword() {
-    // TODO: implement forgetPassword
-    throw UnimplementedError();
+    return db.collection("users").doc(id).update(model.toMap());
   }
 
   @override
@@ -57,14 +46,25 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  register() {
-    // TODO: implement register
-    throw UnimplementedError();
+  Future<String> register(String email, String password) async {
+    final user = await auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    final userId = user.user?.uid;
+    if (userId == null) {
+      throw Exception("registration failed");
+    }
+    return userId;
   }
 
   @override
-  signOut() {
-    // TODO: implement signOut
-    throw UnimplementedError();
+  Future<void> forgetPassword(String email) {
+    return auth.sendPasswordResetEmail(email: email);
+  }
+
+  @override
+  Future<void> signOut() {
+    return auth.signOut();
   }
 }
