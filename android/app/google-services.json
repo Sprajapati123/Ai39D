@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "596695220543",
+    "project_id": "ai39d-e1249",
+    "storage_bucket": "ai39d-e1249.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596695220543:android:794f8f4e122470aadf138a",
+        "android_client_info": {
+          "package_name": "com.example.ai39d.ai39d"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKmzrHkQ2GZ3bjJBoU7mMLdG2xiysOEos"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

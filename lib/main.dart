@@ -1,10 +1,16 @@
 import 'package:ai39d/card_screen.dart';
 import 'package:ai39d/dashboard_screen.dart';
+import 'package:ai39d/firebase_options.dart';
 import 'package:ai39d/login_screen.dart';
 import 'package:ai39d/profile_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+   await Firebase.initializeApp(
+     options: DefaultFirebaseOptions.currentPlatform,
+   );
   runApp(const MyApp());
 }
 

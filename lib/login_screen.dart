@@ -1,4 +1,5 @@
 import 'package:ai39d/constants/app_images.dart';
+import 'package:ai39d/model/user_model.dart';
 import 'package:ai39d/registration_screen.dart';
 import 'package:ai39d/widgets/social_media_card.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,8 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController passController = TextEditingController();
 
   bool visibility = false;
+
+  // final user = UserModel(id: id,  contact: contact, email: email, address: address)
 
   @override
   Widget build(BuildContext context) {
