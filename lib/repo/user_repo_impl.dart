@@ -7,17 +7,23 @@ class UserRepoImpl implements UserRepo {
   final auth = FirebaseAuth.instance;
   final db = FirebaseFirestore.instance;
 
+  String name = "sandis";
+  late final CollectionReference<Map<String, dynamic>> collection = db
+      .collection("users");
+
   @override
   Future<void> addUser(String id, UserModel model) {
-    return db.collection("users").doc(id).set(model.toMap());
+    return collection.doc(id).set(model.toMap());
   }
+
   @override
   Future<void> deleteUser(String id) {
-    return db.collection("users").doc(id).delete();
+    return collection.doc(id).delete();
   }
+
   @override
   Future<void> editProfile(String id, UserModel model) {
-    return db.collection("users").doc(id).update(model.toMap());
+    return collection.doc(id).update(model.toMap());
   }
 
   @override
