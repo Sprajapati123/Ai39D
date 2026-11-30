@@ -3,8 +3,7 @@ import 'package:ai39d/repo/user_repo.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class UserRepoImpl implements UserRepo{
-
+class UserRepoImpl implements UserRepo {
   final auth = FirebaseAuth.instance;
   final db = FirebaseFirestore.instance;
 
@@ -45,8 +44,16 @@ class UserRepoImpl implements UserRepo{
   }
 
   @override
-  Future<String> login(String email, String password) async{
-   final user = await
+  Future<String> login(String email, String password) async {
+    final user = await auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    final userId = user.user?.uid;
+    if (userId == null) {
+      throw Exception("login failed");
+    }
+    return userId;
   }
 
   @override
@@ -60,5 +67,4 @@ class UserRepoImpl implements UserRepo{
     // TODO: implement signOut
     throw UnimplementedError();
   }
-
 }
