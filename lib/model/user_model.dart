@@ -3,7 +3,7 @@ class UserModel {
   String name;
   String contact ;
   String email;
-  String? address;
+  String address;
 
 
   UserModel({
@@ -11,7 +11,7 @@ class UserModel {
     required this.name,
     required this.contact,
     required this.email,
-     this.address,
+    required this.address,
   });
 
 

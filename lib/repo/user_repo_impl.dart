@@ -7,7 +7,6 @@ class UserRepoImpl implements UserRepo {
   final auth = FirebaseAuth.instance;
   final db = FirebaseFirestore.instance;
 
-  String name = "sandis";
   late final CollectionReference<Map<String, dynamic>> collection = db
       .collection("users");
 
@@ -27,15 +26,25 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  Future<List<UserModel>> getAllUser() {
-    // TODO: implement getAllUser
-    throw UnimplementedError();
+  Future<List<UserModel>> getAllUser() async {
+    final data = await collection.get();
+
+    List<UserModel> allUsers = [];
+
+    for (int i = 0; i < data.docs.length; i++) {
+      allUsers.add(UserModel.fromMap(data.docs[i].data()));
+    }
+    return allUsers;
   }
 
   @override
-  Future<UserModel> getUserByID(String id) {
-    // TODO: implement getUserByID
-    throw UnimplementedError();
+  Future<UserModel> getUserByID(String id) async {
+    final data = await collection.doc(id).get();
+    final user = data.data();
+    if (user != null) {
+      return UserModel.fromMap(user);
+    }
+    throw Exception("unable to fetch");
   }
 
   @override
