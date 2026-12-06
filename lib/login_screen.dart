@@ -1,8 +1,10 @@
 import 'package:ai39d/constants/app_images.dart';
 import 'package:ai39d/model/user_model.dart';
 import 'package:ai39d/registration_screen.dart';
+import 'package:ai39d/viewmodel/user_view_model.dart';
 import 'package:ai39d/widgets/social_media_card.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,10 +19,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool visibility = false;
 
-  // final user = UserModel(id: id,  contact: contact, email: email, address: address)
 
   @override
   Widget build(BuildContext context) {
+
+    final vm = context.watch<UserViewModel>();
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(backgroundColor: Colors.transparent),
