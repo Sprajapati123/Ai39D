@@ -1,38 +1,31 @@
 class UserModel {
   String id;
-  String name;
-  String contact ;
+  String fname;
+  String lname;
   String email;
-  String address;
-
 
   UserModel({
     required this.id,
-    required this.name,
-    required this.contact,
+    required this.fname,
+    required this.lname,
     required this.email,
-    required this.address,
   });
-
-
 
   Map<String, dynamic> toMap() {
     return {
       'id': this.id,
-      'name': this.name,
-      'contact': this.contact,
+      'fname': this.fname,
+      'lname': this.lname,
       'email': this.email,
-      'address': this.address,
     };
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       id: map['id'] as String,
-      name: map['name'] as String,
-      contact: map['contact'] as String,
+      fname: map['fname'] as String,
+      lname: map['lname'] as String,
       email: map['email'] as String,
-      address: map['address'] as String,
     );
   }
 }

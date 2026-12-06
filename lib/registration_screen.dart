@@ -1,4 +1,8 @@
+import 'package:ai39d/model/user_model.dart';
+import 'package:ai39d/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 class RegistrationScreen extends StatefulWidget {
   String name;
@@ -17,10 +21,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   bool visibility = true;
 
-
-
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<UserViewModel>();
     return Scaffold(
       appBar: AppBar(),
       body: Column(
@@ -125,6 +128,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               fillColor: Colors.grey.shade200,
             ),
           ),
+
+          vm.loading == true? CircularProgressIndicator() :
           SizedBox(
             height: 50,
             width: double.infinity,
@@ -133,13 +138,37 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 backgroundColor: Colors.blue,
                 foregroundColor: Colors.white,
               ),
-              onPressed: () {},
+              onPressed: () async {
+                final success = await vm.register(
+                  emailController.text,
+                  passwordController.text,
+                );
+                if (success) {
+                  final model = UserModel(
+                    id: vm.userId ?? "",
+                    fname: fNameController.text,
+                    lname: lNameController.text,
+                    email: emailController.text,
+                  );
+                  final res = await vm.addUser(vm.userId ?? "", model);
+                  if (res) {
+                    Navigator.pop(context);
+                    Fluttertoast.showToast(msg:"Registration succesful");
+                  } else {
+                    Fluttertoast.showToast(msg: vm.error.toString());
+                  }
+                } else {
+                  Fluttertoast.showToast(msg: vm.error.toString());
+                }
+              },
               child: Text("Register"),
             ),
           ),
 
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pop(context);
+            },
             child: Text("Already have an account? Sign In"),
           ),
         ],
