@@ -1,8 +1,8 @@
-import 'package:ai39d/card_screen.dart';
-import 'package:ai39d/dashboard_screen.dart';
-import 'package:ai39d/firebase_options.dart';
-import 'package:ai39d/login_screen.dart';
-import 'package:ai39d/profile_screen.dart';
+import 'package:ai39d/view/card_screen.dart';
+import 'package:ai39d/view/dashboard_screen.dart';
+import 'package:ai39d/view/firebase_options.dart';
+import 'package:ai39d/view/login_screen.dart';
+import 'package:ai39d/view/profile_screen.dart';
 import 'package:ai39d/repo/user_repo.dart';
 import 'package:ai39d/repo/user_repo_impl.dart';
 import 'package:ai39d/viewmodel/user_view_model.dart';

@@ -1,4 +1,4 @@
-import 'package:ai39d/profile_screen.dart';
+import 'package:ai39d/view/profile_screen.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {

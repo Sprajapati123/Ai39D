@@ -1,9 +1,10 @@
 import 'dart:math';
 
 import 'package:ai39d/constants/app_images.dart';
-import 'package:ai39d/dashboard_screen.dart';
+import 'package:ai39d/view/dashboard_screen.dart';
 import 'package:ai39d/model/user_model.dart';
-import 'package:ai39d/registration_screen.dart';
+import 'package:ai39d/view/forget_password_screen.dart';
+import 'package:ai39d/view/registration_screen.dart';
 import 'package:ai39d/viewmodel/user_view_model.dart';
 import 'package:ai39d/widgets/social_media_card.dart';
 import 'package:flutter/material.dart';
@@ -98,7 +99,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 fillColor: Colors.grey.shade200,
               ),
             ),
-            TextButton(onPressed: () {}, child: Text("Forget password")),
+            TextButton(onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => ForgetPasswordScreen(),));
+            }, child: Text("Forget password")),
 
             vm.loading == true
                 ? CircularProgressIndicator()
