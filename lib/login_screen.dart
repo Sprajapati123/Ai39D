@@ -1,9 +1,13 @@
+import 'dart:math';
+
 import 'package:ai39d/constants/app_images.dart';
+import 'package:ai39d/dashboard_screen.dart';
 import 'package:ai39d/model/user_model.dart';
 import 'package:ai39d/registration_screen.dart';
 import 'package:ai39d/viewmodel/user_view_model.dart';
 import 'package:ai39d/widgets/social_media_card.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -19,10 +23,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool visibility = false;
 
-
   @override
   Widget build(BuildContext context) {
-
     final vm = context.watch<UserViewModel>();
 
     return Scaffold(
@@ -97,27 +99,46 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             TextButton(onPressed: () {}, child: Text("Forget password")),
-            SizedBox(
-              height: 50,
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                ),
-                onPressed: () {},
-                child: Text("Sign In"),
-              ),
-            ),
+
+            vm.loading == true
+                ? CircularProgressIndicator()
+                : SizedBox(
+                    height: 50,
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () async {
+                        final success = await vm.login(
+                          emailController.text,
+                          passController.text,
+                        );
+                        if (success) {
+                          //navigate to dashboard
+                          Fluttertoast.showToast(msg: "login success");
+
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DashboardScreen(),
+                            ),
+                          );
+                        } else {
+                          Fluttertoast.showToast(msg: vm.error.toString());
+                        }
+                      },
+                      child: Text("Sign In"),
+                    ),
+                  ),
 
             TextButton(
               onPressed: () {
-                Navigator.pushReplacement(
+                Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context)
-                    => RegistrationScreen(
-                        name: "sandis"),
+                    builder: (context) => RegistrationScreen(name: "sandis"),
                   ),
                 );
               },
