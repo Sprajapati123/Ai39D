@@ -10,6 +10,7 @@ import 'package:ai39d/widgets/social_media_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -23,6 +24,13 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController passController = TextEditingController();
 
   bool visibility = false;
+
+  setData(String uid) async {
+    // Obtain shared preferences.
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString('userId', uid);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,9 +107,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 fillColor: Colors.grey.shade200,
               ),
             ),
-            TextButton(onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => ForgetPasswordScreen(),));
-            }, child: Text("Forget password")),
+            TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ForgetPasswordScreen(),
+                  ),
+                );
+              },
+              child: Text("Forget password"),
+            ),
 
             vm.loading == true
                 ? CircularProgressIndicator()
@@ -120,6 +136,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                         if (success) {
                           //navigate to dashboard
+                          // ? : - if else
+                          //   ?? -  if null
+                          setData(vm.userId ?? "");
                           Fluttertoast.showToast(msg: "login success");
 
                           Navigator.pushReplacement(

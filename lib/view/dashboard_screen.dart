@@ -18,6 +18,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       // appBar: AppBar(),
+      floatingActionButton: FloatingActionButton(onPressed: (){
+
+      },child: Icon(Icons.add),),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
         onTap: (index){
