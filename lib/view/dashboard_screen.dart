@@ -1,3 +1,5 @@
+import 'package:ai39d/view/add_product_screen.dart';
+import 'package:ai39d/view/card_screen.dart';
 import 'package:ai39d/view/profile_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +21,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       // appBar: AppBar(),
       floatingActionButton: FloatingActionButton(onPressed: (){
-
+        Navigator.push(context, MaterialPageRoute(builder: (context) => AddProductScreen(),));
       },child: Icon(Icons.add),),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
@@ -46,12 +48,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         controller: controller,
         scrollDirection: Axis.horizontal,
         children: [
-          Container(
-            height: 800,
-            width: double.infinity,
-            color: Colors.red,
-            child: Center(child: Text("1"),),
-          ),
+          CardScreen(),
           Container(
             height: 800,
             width: double.infinity,
