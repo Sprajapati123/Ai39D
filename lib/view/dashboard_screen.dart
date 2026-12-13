@@ -1,5 +1,6 @@
 import 'package:ai39d/view/add_product_screen.dart';
 import 'package:ai39d/view/card_screen.dart';
+import 'package:ai39d/view/home_screen.dart';
 import 'package:ai39d/view/profile_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -48,7 +49,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         controller: controller,
         scrollDirection: Axis.horizontal,
         children: [
-          CardScreen(),
+          HomeScreen(),
           Container(
             height: 800,
             width: double.infinity,
