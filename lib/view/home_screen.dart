@@ -1,7 +1,9 @@
+import 'package:ai39d/view/loading_shimmer.dart';
 import 'package:ai39d/viewmodel/product_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -69,11 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           //all product
           vm.loading
-              ? SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CupertinoActivityIndicator(),
-                )
+              ? LoadingShimmer()
               : vm.allProducts.isEmpty
               ? Text("No products")
               : ListView.builder(
@@ -81,43 +79,67 @@ class _HomeScreenState extends State<HomeScreen> {
                   physics: ScrollPhysics(),
                   itemCount: vm.allProducts.length,
                   itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        ListTile(
-                          leading: ClipRRect(
-                            borderRadius: BorderRadius.circular(100),
-                            child: Image.asset(
-                              "assets/images/apple.png",
-                              height: 50,
-                              width: 50,
-                              fit: BoxFit.cover,
-                            ),
+                    return Slidable(
+                      // Specify a key if the Slidable is dismissible.
+                      key: const ValueKey(0),
+
+                      // The end action pane is the one at the right or the bottom side.
+                      endActionPane:  ActionPane(
+                        motion: ScrollMotion(),
+                        children: [
+                          SlidableAction(
+                            // An action can be bigger than the others.
+                            flex: 2,
+                            onPressed: (context) {
+                            },
+                            backgroundColor: Color(0xFF7BC043),
+                            foregroundColor: Colors.white,
+                            icon: Icons.edit,
+                            label: 'Edit',
                           ),
-                          title: Text(
-                            vm.allProducts[index].name,
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                          SlidableAction(
+                            onPressed: (context){
+                              vm.deleteProduct(vm.allProducts[index].id);
+                            },
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                            icon: Icons.delete,
+                            label: 'delete',
                           ),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                vm.allProducts[index].price.toString(),
-                                style: TextStyle(color: Colors.grey),
-                              ),
-                              Text(
-                                vm.allProducts[index].desc,
-                                style: TextStyle(color: Colors.grey),
-                              ),
-                            ],
-                          ),
-                          trailing: Column(
-                            children: [
-                              Icon(Icons.edit,color: Colors.green,),
-                              Icon(Icons.delete,color: Colors.red,),
-                            ],
+                        ],
+                      ),
+
+                      // The child of the Slidable is what the user sees when the
+                      // component is not dragged.
+                      child: ListTile(
+                        leading: ClipRRect(
+                          borderRadius: BorderRadius.circular(100),
+                          child: Image.asset(
+                            "assets/images/apple.png",
+                            height: 50,
+                            width: 50,
+                            fit: BoxFit.cover,
                           ),
                         ),
-                      ],
+                        title: Text(
+                          vm.allProducts[index].name,
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              vm.allProducts[index].price.toString(),
+                              style: TextStyle(color: Colors.grey),
+                            ),
+                            Text(
+                              vm.allProducts[index].desc,
+                              style: TextStyle(color: Colors.grey),
+                            ),
+                          ],
+                        ),
+
+                      ),
                     );
                   },
                 ),
