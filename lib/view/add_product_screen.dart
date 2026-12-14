@@ -5,7 +5,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class AddProductScreen extends StatefulWidget {
-  const AddProductScreen({super.key});
+  final productId;
+  const AddProductScreen({super.key, this.productId});
 
   @override
   State<AddProductScreen> createState() => _AddProductScreenState();
@@ -86,20 +87,25 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () async {
-                final model = ProductModel(id: "", name: nameController.text, price: double.parse(priceController.text), desc: descController.text);
-                final success = await vm.addProduct(
-                 model
-                );
-                if (success) {
+                if(widget.productId == null){
+                  final model = ProductModel(id: "", name: nameController.text, price: double.parse(priceController.text), desc: descController.text);
+                  final success = await vm.addProduct(
+                      model
+                  );
+                  if (success) {
 
-                  Fluttertoast.showToast(msg: "Product added succussfully");
+                    Fluttertoast.showToast(msg: "Product added succussfully");
 
-                  Navigator.pop(context);
-                } else {
-                  Fluttertoast.showToast(msg: vm.error.toString());
+                    Navigator.pop(context);
+                  } else {
+                    Fluttertoast.showToast(msg: vm.error.toString());
+                  }
+                }else{
+                  //update
                 }
+
               },
-              child: Text("Add Product"),
+              child: Text(widget.productId == null ? "Add Product" : "Update Product"),
             ),
           ),
         ],

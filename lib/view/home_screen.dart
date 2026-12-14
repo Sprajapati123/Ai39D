@@ -1,3 +1,4 @@
+import 'package:ai39d/view/add_product_screen.dart';
 import 'package:ai39d/view/loading_shimmer.dart';
 import 'package:ai39d/viewmodel/product_view_model.dart';
 import 'package:flutter/cupertino.dart';
@@ -84,13 +85,21 @@ class _HomeScreenState extends State<HomeScreen> {
                       key: const ValueKey(0),
 
                       // The end action pane is the one at the right or the bottom side.
-                      endActionPane:  ActionPane(
+                      endActionPane: ActionPane(
                         motion: ScrollMotion(),
                         children: [
                           SlidableAction(
                             // An action can be bigger than the others.
                             flex: 2,
                             onPressed: (context) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => AddProductScreen(
+                                    productId: vm.allProducts[index].id,
+                                  ),
+                                ),
+                              );
                             },
                             backgroundColor: Color(0xFF7BC043),
                             foregroundColor: Colors.white,
@@ -98,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             label: 'Edit',
                           ),
                           SlidableAction(
-                            onPressed: (context){
+                            onPressed: (context) {
                               vm.deleteProduct(vm.allProducts[index].id);
                             },
                             backgroundColor: Colors.red,
@@ -138,7 +147,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ],
                         ),
-
                       ),
                     );
                   },
