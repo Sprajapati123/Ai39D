@@ -45,6 +45,9 @@ dependencies:
   flutter_slidable:
   shimmer:
   material_ui:
+  cached_network_image:
+  cloudinary_public:
+  image_picker:
 
 
 

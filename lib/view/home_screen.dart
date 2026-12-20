@@ -1,6 +1,7 @@
 import 'package:ai39d/view/add_product_screen.dart';
 import 'package:ai39d/view/loading_shimmer.dart';
 import 'package:ai39d/viewmodel/product_view_model.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -123,11 +124,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: ListTile(
                         leading: ClipRRect(
                           borderRadius: BorderRadius.circular(100),
-                          child: Image.asset(
-                            "assets/images/apple.png",
-                            height: 50,
-                            width: 50,
-                            fit: BoxFit.cover,
+                          child: CachedNetworkImage(
+                            height: 100,
+                            width: 100,
+                            imageUrl: vm.allProducts[index].image.toString(),
+                            placeholder: (context, url) => const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                            errorWidget: (context, url, error) =>
+                                const Icon(Icons.error),
                           ),
                         ),
                         title: Text(
