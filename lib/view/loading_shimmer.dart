@@ -9,6 +9,15 @@ class LoadingShimmer extends StatefulWidget {
 }
 
 class _LoadingShimmerState extends State<LoadingShimmer> {
+  String name = "sandis";
+  late int age;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    age = 15;
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(

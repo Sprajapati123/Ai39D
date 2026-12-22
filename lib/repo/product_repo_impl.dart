@@ -4,9 +4,13 @@ import 'package:ai39d/repo/product_repo.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ProductRepoImpl implements ProductRepo {
-  final db = FirebaseFirestore.instance;
 
-  late final CollectionReference<Map<String, dynamic>> collection = db
+  final FirebaseFirestore firestore;
+
+  ProductRepoImpl({FirebaseFirestore ? db})
+      : firestore = db ?? FirebaseFirestore.instance;
+
+  late final CollectionReference<Map<String, dynamic>> collection = firestore
       .collection("products");
 
   @override
@@ -17,11 +21,11 @@ class ProductRepoImpl implements ProductRepo {
   }
 
   @override
-  Future<List<ProductModel>> getAllProduct() async{
+  Future<List<ProductModel>> getAllProduct() async {
     final res = await collection.get();
     final List<ProductModel> _allProducts = [];
 
-    for(int i = 0;i<res.docs.length;i++){
+    for (int i = 0; i < res.docs.length; i++) {
       _allProducts.add(ProductModel.fromMap(res.docs[i].data()));
     }
 
@@ -29,22 +33,22 @@ class ProductRepoImpl implements ProductRepo {
   }
 
   @override
-  Future<ProductModel> getProductByID(String id) async{
+  Future<ProductModel> getProductByID(String id) async {
     final res = await collection.doc(id).get();
     final product = res.data();
-    if(product == null){
+    if (product == null) {
       throw Exception("unable to fetch");
     }
     return ProductModel.fromMap(product);
   }
 
   @override
-  Future<void> deleteProduct(String id) async{
+  Future<void> deleteProduct(String id) async {
     return await collection.doc(id).delete();
   }
 
   @override
-  Future<void> editProduct(String id, ProductModel model) async{
+  Future<void> editProduct(String id, ProductModel model) async {
     return await collection.doc(model.id).update(model.toMap());
   }
 }
