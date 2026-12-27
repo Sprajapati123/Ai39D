@@ -18,9 +18,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     return Scaffold(
       body: ListView(
         children: [
-          TextFormField(controller: num1),
-          TextFormField(controller: num2),
-          ElevatedButton(onPressed: () {
+          TextFormField(controller: num1,key: Key("num1"),),
+          TextFormField(controller: num2,key: Key("num2"),),
+          ElevatedButton(
+              key: Key("btnAdd"),
+              onPressed: () {
             int sum = int.parse(num1.text) + int.parse(num2.text);
             setState(() {
               result = "sum is $sum";
