@@ -4,10 +4,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class UserRepoImpl implements UserRepo {
-  final auth = FirebaseAuth.instance;
-  final db = FirebaseFirestore.instance;
+  // final auth = FirebaseAuth.instance;
+  // final db = FirebaseFirestore.instance;
 
-  late final CollectionReference<Map<String, dynamic>> collection = db
+  final FirebaseAuth auth;
+  final FirebaseFirestore firestore;
+
+  UserRepoImpl({FirebaseFirestore? db, FirebaseAuth? authParams})
+    : firestore = db ?? FirebaseFirestore.instance,
+      auth = authParams ?? FirebaseAuth.instance;
+
+  late final CollectionReference<Map<String, dynamic>> collection = firestore
       .collection("users");
 
   @override
